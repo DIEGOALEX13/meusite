@@ -1,0 +1,821 @@
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.header {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 1rem;
+}
+.header h1 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+.header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.phase-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 1.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.phase-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border-strong);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.phase-tab:hover { background: var(--surface-1); color: var(--text-primary); }
+.phase-tab.active { background: var(--bg-accent); color: var(--text-accent); border-color: var(--border-accent); }
+
+.phase-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.content { padding: 0 1.5rem 1.5rem; }
+
+.phase-panel { display: none; }
+.phase-panel.active { display: block; }
+
+.itil-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1rem;
+  padding: 10px 14px;
+  background: var(--surface-1);
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  flex-wrap: wrap;
+}
+.itil-step {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.itil-step.active-step { color: var(--text-accent); font-weight: 500; }
+.itil-arrow { color: var(--text-muted); font-size: 10px; }
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.day-card {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.day-card:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.day-card.selected { border-color: var(--border-accent); background: var(--bg-accent); }
+.day-label { font-size: 10px; color: var(--text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.day-title { font-size: 12px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; line-height: 1.3; }
+.day-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: var(--surface-0);
+  color: var(--text-muted);
+  border: 0.5px solid var(--border);
+}
+
+.day-detail {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.day-detail h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+.day-detail .subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.exercise-list { list-style: none; margin: 0; padding: 0; }
+.exercise-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.exercise-list li:last-child { border-bottom: none; }
+.ex-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 18px;
+  padding-top: 1px;
+}
+.ex-body { flex: 1; }
+.ex-name { font-weight: 500; color: var(--text-primary); }
+.ex-detail { font-size: 11px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4; }
+.ex-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.protocol-box {
+  background: var(--surface-1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 0.5px solid var(--border);
+}
+.protocol-box h4 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.protocol-box p {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.metric-card {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  text-align: center;
+}
+.metric-value { font-size: 18px; font-weight: 500; color: var(--text-primary); }
+.metric-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+.principle-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.principle-chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 0.5px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.nav-hint { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-align: center; }
+</style>
+
+<div class="header">
+  <h1>Plano de construção do corpo — Diego Guimarães</h1>
+  <p>Encadeamento pelo modelo de melhoria contínua ITIL V4 · Cenário C → B → A</p>
+</div>
+
+<div class="phase-tabs">
+  <button class="phase-tab active" onclick="setPhase(0)">Fase 1 — Fundação</button>
+  <button class="phase-tab" onclick="setPhase(1)">Fase 2 — Força base</button>
+  <button class="phase-tab" onclick="setPhase(2)">Fase 3 — Hipertrofia</button>
+  <button class="phase-tab" onclick="setPhase(3)">Fase 4 — Performance</button>
+  <button class="phase-tab" onclick="setPhase(4)">Protocolo & revisão</button>
+</div>
+
+<div class="content">
+
+<!-- FASE 1 -->
+<div class="phase-panel active" id="panel-0">
+  <span class="phase-badge" style="background:var(--bg-success);color:var(--text-success)">Semanas 1–3 · ITIL: "Onde estamos agora?"</span>
+  <div class="itil-bar">
+    <div class="itil-step active-step"><i class="ti ti-map-pin" aria-hidden="true"></i> Diagnóstico</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Visão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Plano</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Ação</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Revisão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Momentum</div>
+  </div>
+  <div class="protocol-box" style="border-left: 3px solid var(--text-success); border-left-width: 2px;">
+    <h4>Objetivo desta fase</h4>
+    <p>Reconectar articulações, tendões e sistema nervoso ao movimento. Retomada após 2 meses parado. Cadência lenta (6.0.0.0), cargas entre 60–70% do máximo. Nenhum músculo isolado — apenas padrões de movimento fundamentais. O treino do Roberto (A, B, C, D) é a espinha dorsal aqui.</p>
+  </div>
+  <div class="protocol-box">
+    <h4>Aquecimento obrigatório (todo treino)</h4>
+    <p>10 min esteira/bicicleta + mobilidade articular (quadril, ombros, tornozelo). Geocarb 1 unidade para treinos até 60 min. 2 unidades + Gatorade para treinos com jiu-jitsu no mesmo dia.</p>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-card selected" id="f1-mon" onclick="showDay(0,'seg')">
+      <div class="day-label">Seg</div>
+      <div class="day-title">Pernas — Anterior</div>
+      <div class="day-tag">Treino A</div>
+    </div>
+    <div class="day-card" id="f1-tue" onclick="showDay(0,'ter')">
+      <div class="day-label">Ter</div>
+      <div class="day-title">Peito + Ombro</div>
+      <div class="day-tag">Treino B</div>
+    </div>
+    <div class="day-card" id="f1-wed" onclick="showDay(0,'qua')">
+      <div class="day-label">Qua</div>
+      <div class="day-title">Pernas — Posterior</div>
+      <div class="day-tag">Treino C</div>
+    </div>
+    <div class="day-card" id="f1-thu" onclick="showDay(0,'qui')">
+      <div class="day-label">Qui</div>
+      <div class="day-title">Costas + Bíceps</div>
+      <div class="day-tag">Treino D</div>
+    </div>
+    <div class="day-card" id="f1-fri" onclick="showDay(0,'sex')">
+      <div class="day-label">Sex</div>
+      <div class="day-title">Mobilidade + Core</div>
+      <div class="day-tag">Ativo</div>
+    </div>
+  </div>
+
+  <div class="day-detail" id="day-detail-0">
+    <h3>Segunda — Pernas Anterior (Treino A do Roberto)</h3>
+    <div class="subtitle">4 × 12 · Descanso 60s · Cadência 6.0.0.0 · Carga 60–65%</div>
+    <ul class="exercise-list">
+      <li><span class="ex-num">1</span><div class="ex-body"><div class="ex-name">Agachamento Frontal com Halteres</div><div class="ex-detail">Padrão de movimento base. Foco em profundidade e joelhos alinhados.</div></div><span class="ex-badge" style="background:var(--bg-success);color:var(--text-success)">Força base</span></li>
+      <li><span class="ex-num">2</span><div class="ex-body"><div class="ex-name">Agachamento Hack</div><div class="ex-detail">Complementa o frontal. Joelhos à frente — ativa quadríceps com menos pressão lombar.</div></div></li>
+      <li><span class="ex-num">3</span><div class="ex-body"><div class="ex-name">Leg Press 45</div><div class="ex-detail">Volume de segurança. Ideal para fase de retomada — controla amplitude.</div></div></li>
+      <li><span class="ex-num">4</span><div class="ex-body"><div class="ex-name">Mesa Flexora</div><div class="ex-detail">Isquiotibiais como suporte. Cadência lenta — protege tendão da jarrete.</div></div></li>
+      <li><span class="ex-num">5</span><div class="ex-body"><div class="ex-name">Panturrilha Sentada</div><div class="ex-detail">4 × 15–20. Sóleo e gastrocnêmio. Base para jiu-jitsu e muay thai.</div></div></li>
+      <li><span class="ex-num">6</span><div class="ex-body"><div class="ex-name">Cadeira Adutora</div><div class="ex-detail">Estabilidade de quadril — essencial para guard e passagem de guarda.</div></div></li>
+    </ul>
+  </div>
+  <p class="nav-hint">Clique em cada dia para ver os exercícios detalhados</p>
+</div>
+
+<!-- FASE 2 -->
+<div class="phase-panel" id="panel-1">
+  <span class="phase-badge" style="background:var(--bg-accent);color:var(--text-accent)">Semanas 4–6 · ITIL: "Onde queremos chegar?"</span>
+  <div class="itil-bar">
+    <div class="itil-step">Diagnóstico</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Visão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step active-step"><i class="ti ti-target" aria-hidden="true"></i> Plano</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Ação</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Revisão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Momentum</div>
+  </div>
+  <div class="protocol-box" style="border-left: 2px solid var(--border-accent);">
+    <h4>Objetivo desta fase</h4>
+    <p>Construir a força estrutural. Aqui entra o protocolo de jiu-jitsu (semanas 1 a 3 do plano específico): agachamento e terra pesados, cadência 6.0.0.0, PSE 8, 85% da carga. Dois dias de força máxima (Treinos 1 e 3) + dois dias de volume (Treinos 2 e 4). O plano de dezembro integra os movimentos compostos no sábado como Full Body.</p>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-value">85%</div>
+      <div class="metric-label">Carga dos compostos</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">90s</div>
+      <div class="metric-label">Descanso força</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">PSE 8</div>
+      <div class="metric-label">Esforço percebido</div>
+    </div>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-card selected" onclick="showDay(1,'seg')">
+      <div class="day-label">Seg</div>
+      <div class="day-title">Força — Pernas + Costas</div>
+      <div class="day-tag">JJ Treino 1</div>
+    </div>
+    <div class="day-card" onclick="showDay(1,'ter')">
+      <div class="day-label">Ter</div>
+      <div class="day-title">Volume — Peito + Ombro</div>
+      <div class="day-tag">JJ Treino 2</div>
+    </div>
+    <div class="day-card" onclick="showDay(1,'qua')">
+      <div class="day-label">Qua</div>
+      <div class="day-title">Força — Terra + Press</div>
+      <div class="day-tag">JJ Treino 3</div>
+    </div>
+    <div class="day-card" onclick="showDay(1,'qui')">
+      <div class="day-label">Qui</div>
+      <div class="day-title">Volume — Barra + Core</div>
+      <div class="day-tag">JJ Treino 4</div>
+    </div>
+    <div class="day-card" onclick="showDay(1,'sex')">
+      <div class="day-label">Sex</div>
+      <div class="day-title">Full Body — Compostos</div>
+      <div class="day-tag">Dezembro</div>
+    </div>
+  </div>
+
+  <div class="day-detail" id="day-detail-1">
+    <h3>Segunda — Força máxima (JJ Semana 1, Treino 1)</h3>
+    <div class="subtitle">Cadência 6.0.0.0 · 90s descanso · PSE 8 · Carga 85%</div>
+    <ul class="exercise-list">
+      <li><span class="ex-num">A</span><div class="ex-body"><div class="ex-name">Agachamento Livre</div><div class="ex-detail">5 séries × 5 reps. Ativação máxima. Suba o peso até o limite para 5 reps com técnica perfeita.</div></div><span class="ex-badge" style="background:var(--bg-accent);color:var(--text-accent)">Força max</span></li>
+      <li><span class="ex-num">B</span><div class="ex-body"><div class="ex-name">Supino Ponte com Barra</div><div class="ex-detail">4 séries × 6 reps. Ativa glúteo + peitoral simultaneamente — padrão de jiu-jitsu (bridging).</div></div></li>
+      <li><span class="ex-num">C</span><div class="ex-body"><div class="ex-name">Barra Fixa (ou Graviton)</div><div class="ex-detail">5 séries × 5 reps. Se necessário adicionar carga. Padrão puxada vertical — essencial para guardas.</div></div></li>
+      <li><span class="ex-num">D</span><div class="ex-body"><div class="ex-name">Prancha</div><div class="ex-detail">3 × 45s. Descanso 30s. PSE 6. Core estabilizador — base de toda a cadeia posterior.</div></div><span class="ex-badge" style="background:var(--bg-success);color:var(--text-success)">Core</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FASE 3 -->
+<div class="phase-panel" id="panel-2">
+  <span class="phase-badge" style="background:var(--bg-warning);color:var(--text-warning)">Semanas 7–10 · ITIL: "Como chegaremos lá? — Tome a ação"</span>
+  <div class="itil-bar">
+    <div class="itil-step">Diagnóstico</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Visão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Plano</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step active-step"><i class="ti ti-bolt" aria-hidden="true"></i> Ação</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Revisão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Momentum</div>
+  </div>
+  <div class="protocol-box" style="border-left: 2px solid var(--border-warning);">
+    <h4>Objetivo desta fase</h4>
+    <p>Aqui entra o plano de dezembro (hipertrofia estética): peitoral, costas, ombros, pernas e full body. Metodologia mista — séries 4×6-8 para compostos + 3×10-12 para isolamento. Drop-sets, Bi-sets do Roberto e técnica de falha muscular. Volume elevado para crescimento visual. Corpo começa a mudar de forma perceptível.</p>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-card selected" onclick="showDay(2,'seg')">
+      <div class="day-label">Seg</div>
+      <div class="day-title">Peitoral + Tríceps</div>
+      <div class="day-tag">Hipertrofia</div>
+    </div>
+    <div class="day-card" onclick="showDay(2,'ter')">
+      <div class="day-label">Ter</div>
+      <div class="day-title">Pernas + Panturrilhas</div>
+      <div class="day-tag">Hipertrofia</div>
+    </div>
+    <div class="day-card" onclick="showDay(2,'qua')">
+      <div class="day-label">Qua</div>
+      <div class="day-title">Costas + Bíceps</div>
+      <div class="day-tag">Hipertrofia</div>
+    </div>
+    <div class="day-card" onclick="showDay(2,'qui')">
+      <div class="day-label">Qui</div>
+      <div class="day-title">Ombros + Abdômen</div>
+      <div class="day-tag">Hipertrofia</div>
+    </div>
+    <div class="day-card" onclick="showDay(2,'sex')">
+      <div class="day-label">Sex</div>
+      <div class="day-title">Full Body + Potência</div>
+      <div class="day-tag">Composto</div>
+    </div>
+  </div>
+
+  <div class="day-detail" id="day-detail-2">
+    <h3>Segunda — Peitoral + Tríceps (Plano dezembro)</h3>
+    <div class="subtitle">4 × 6–8 nos compostos · 3 × 10–12 no isolamento · Descanso 90s</div>
+    <ul class="exercise-list">
+      <li><span class="ex-num">1</span><div class="ex-body"><div class="ex-name">Supino Reto com Barra</div><div class="ex-detail">4 × 6–8. Composto principal. Máximo recrutamento de fibras de peitoral.</div></div><span class="ex-badge" style="background:var(--bg-warning);color:var(--text-warning)">Composto</span></li>
+      <li><span class="ex-num">2</span><div class="ex-body"><div class="ex-name">Supino Inclinado com Halteres</div><div class="ex-detail">4 × 8–10. Ênfase no peitoral superior — dá espessura à região clavicular.</div></div></li>
+      <li><span class="ex-num">3</span><div class="ex-body"><div class="ex-name">Crucifixo Unilateral no Cabo (Bi-set)</div><div class="ex-detail">3 × 10–12 + Voador Peito (do Roberto). Alterna os lados para equilíbrio muscular.</div></div><span class="ex-badge" style="background:var(--surface-0);color:var(--text-muted);border:0.5px solid var(--border)">Bi-set</span></li>
+      <li><span class="ex-num">4</span><div class="ex-body"><div class="ex-name">Tríceps Testa</div><div class="ex-detail">4 × 10–12. Isola a cabeça longa do tríceps — cria massa na parte de trás do braço.</div></div></li>
+      <li><span class="ex-num">5</span><div class="ex-body"><div class="ex-name">Tríceps Pulley com Corda (Bi-set)</div><div class="ex-detail">3 × 10–12 + Tríceps Corda (do Roberto). Volume de finalização.</div></div><span class="ex-badge" style="background:var(--surface-0);color:var(--text-muted);border:0.5px solid var(--border)">Bi-set</span></li>
+      <li><span class="ex-num">6</span><div class="ex-body"><div class="ex-name">Flexões no Solo (Drop-set)</div><div class="ex-detail">3 séries até a falha. Finalizador de intensidade — esgota as fibras restantes.</div></div><span class="ex-badge" style="background:var(--bg-danger);color:var(--text-danger)">Falha</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FASE 4 -->
+<div class="phase-panel" id="panel-3">
+  <span class="phase-badge" style="background:var(--bg-pro);color:var(--text-pro)">Semanas 11–14 · ITIL: "Chegamos lá?" + Performance</span>
+  <div class="itil-bar">
+    <div class="itil-step">Diagnóstico</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Visão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Plano</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Ação</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step active-step"><i class="ti ti-trophy" aria-hidden="true"></i> Revisão</div>
+    <div class="itil-arrow">→</div>
+    <div class="itil-step">Momentum</div>
+  </div>
+  <div class="protocol-box" style="border-left: 2px solid var(--border-pro);">
+    <h4>Objetivo desta fase</h4>
+    <p>Integração de potência explosiva com hipertrofia: os treinos avançados de jiu-jitsu (Medball Chest Pass, Landmine, Zercher, Salto na Caixa). Semanas 4–6 do protocolo JJ com PSE 9 e carga 90%. Corpo visualmente transformado. Teste de resistência real: jiu-jitsu e muay thai como avaliação de serviço.</p>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-card selected" onclick="showDay(3,'seg')">
+      <div class="day-label">Seg</div>
+      <div class="day-title">Potência + Força</div>
+      <div class="day-tag">JJ Treino 1 avançado</div>
+    </div>
+    <div class="day-card" onclick="showDay(3,'ter')">
+      <div class="day-label">Ter</div>
+      <div class="day-title">Explosão + Glúteo</div>
+      <div class="day-tag">JJ Treino 2</div>
+    </div>
+    <div class="day-card" onclick="showDay(3,'qua')">
+      <div class="day-label">Qua</div>
+      <div class="day-title">Barra + Suplex</div>
+      <div class="day-tag">JJ Treino 3</div>
+    </div>
+    <div class="day-card" onclick="showDay(3,'qui')">
+      <div class="day-label">Qui</div>
+      <div class="day-title">Terra + Core Combinado</div>
+      <div class="day-tag">JJ Treino 4</div>
+    </div>
+    <div class="day-card" onclick="showDay(3,'sex')">
+      <div class="day-label">Sex</div>
+      <div class="day-title">Avaliação + Esporte</div>
+      <div class="day-tag">JJ / Muay Thai</div>
+    </div>
+  </div>
+
+  <div class="day-detail" id="day-detail-3">
+    <h3>Segunda — Potência + Força (JJ Treino 1 avançado)</h3>
+    <div class="subtitle">Sequência A→B sem descanso · 90s após o par · 180s após força · PSE 9</div>
+    <ul class="exercise-list">
+      <li><span class="ex-num">1A</span><div class="ex-body"><div class="ex-name">Medball Chest Pass</div><div class="ex-detail">5 reps · Cadência 0.0.X.0. Explosão máxima — ativa o sistema nervoso antes da força.</div></div><span class="ex-badge" style="background:var(--bg-pro);color:var(--text-pro)">Potência</span></li>
+      <li><span class="ex-num">1B</span><div class="ex-body"><div class="ex-name">Landmine Jerk</div><div class="ex-detail">5 reps cada lado · Sem pausa após 1A. Transferência de potência do core para extremidades.</div></div><span class="ex-badge" style="background:var(--bg-pro);color:var(--text-pro)">Potência</span></li>
+      <li><span class="ex-num">2</span><div class="ex-body"><div class="ex-name">Levantamento Zercher Unilateral</div><div class="ex-detail">5 reps cada lado · Cadência 2.0.1.0 · 180s descanso. Força funcional de jiu-jitsu — imita pegada e levantamento do oponente.</div></div><span class="ex-badge" style="background:var(--bg-accent);color:var(--text-accent)">Força</span></li>
+      <li><span class="ex-num">3</span><div class="ex-body"><div class="ex-name">Remada com Peito Apoiado</div><div class="ex-detail">3 × 8–10 · 180s · Cadência 3.0.1.0. Costas espessas e postura — elimina compensações lombares.</div></div><span class="ex-badge" style="background:var(--bg-warning);color:var(--text-warning)">Hipertrofia</span></li>
+      <li><span class="ex-num">4</span><div class="ex-body"><div class="ex-name">Cadeira Extensora — Cluster 3.3.3.3</div><div class="ex-detail">12 reps totais com 15s de intervalo a cada 3 reps · 120s descanso. Volume de quadríceps sem compressão articular.</div></div><span class="ex-badge" style="background:var(--bg-warning);color:var(--text-warning)">Cluster</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- PROTOCOLO -->
+<div class="phase-panel" id="panel-4">
+  <span class="phase-badge" style="background:var(--surface-1);color:var(--text-secondary);border:0.5px solid var(--border)">ITIL: "Mantenha o momentum" · Regras de operação</span>
+
+  <div class="protocol-box" style="border-left: 2px solid var(--border-strong);">
+    <h4>Regra de operação do sistema (do Cenário C)</h4>
+    <p>Atividade física NÃO é lazer nem hobby neste corpo — é requisito de funcionamento. Dois meses parado é risco operacional ativo. O treino entra no portfólio, não na agenda livre. Cada semana sem treino é serviço degradado.</p>
+  </div>
+
+  <div class="protocol-box">
+    <h4>Eletrólitos e reposição</h4>
+    <p>Geocarb 1 unidade para treino isolado. 2 unidades + Gatorade + muita água para dias com jiu-jitsu ou muay thai no mesmo dia. O padrão metabólico identificado (glicogênio não se fixa com eficiência) exige reposição ativa — sem isso, força despenca na segunda metade do treino.</p>
+  </div>
+
+  <div class="protocol-box">
+    <h4>Revisão semanal (ITIL — melhoria contínua)</h4>
+    <p>Todo domingo: anotar o PSE médio da semana, exercícios que evoluíram de carga, exercícios travados. Se 2 semanas consecutivas sem progressão no mesmo exercício → trocar variação. Se PSE médio abaixo de 6 → aumentar carga em 5%. Se PSE acima de 9 consistente → reduzir volume em 20% por 1 semana (deload).</p>
+  </div>
+
+  <div class="protocol-box">
+    <h4>Deload automático (a cada 6 semanas)</h4>
+    <p>Semana com 50% do volume total: mesmos exercícios, metade das séries, carga 70%. Não pular — o sistema nervoso central precisa de resetar para absorver as adaptações. Isso é ITIL: "chegamos lá? → mantenha o momentum".</p>
+  </div>
+
+  <div class="protocol-box">
+    <h4>7 princípios ITIL aplicados ao treino</h4>
+    <p>
+      <strong>Foco no valor</strong> — cada série serve ao Cenário A, não ao ego do momento.<br>
+      <strong>Comece onde está</strong> — Fase 1 é obrigatória mesmo que pareça fácil.<br>
+      <strong>Avance em iterações com feedback</strong> — revisão semanal, nunca pular fases.<br>
+      <strong>Colabore com visibilidade</strong> — registre cargas e evolução semanalmente.<br>
+      <strong>Pense holisticamente</strong> — esporte + musculação + sono + eletrólitos = um sistema.<br>
+      <strong>Mantenha simples</strong> — progressão linear antes de qualquer técnica avançada.<br>
+      <strong>Otimize e automatize</strong> — protocolo de eletrólitos vira automático, sem pensar.
+    </p>
+  </div>
+
+  <div class="protocol-box">
+    <h4>Colesteatoma e asma — proteção do sistema</h4>
+    <p>Evitar exercícios com Valsalva intensa durante crise inflamatória ativa (retorno em 14/08). Asma: não treinar em ambientes com mofo. Inalação preventiva antes de treinos de alta intensidade se houver histórico recente de crise.</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+const phaseData = {
+  0: {
+    seg: {
+      title: 'Segunda — Pernas Anterior (Treino A do Roberto)',
+      subtitle: '4 × 12 · Descanso 60s · Cadência 6.0.0.0 · Carga 60–65%',
+      items: [
+        ['1','Agachamento Frontal com Halteres','Padrão de movimento base. Foco em profundidade e joelhos alinhados.','success','Força base'],
+        ['2','Agachamento Hack','Complementa o frontal. Joelhos à frente — quadríceps com menos pressão lombar.','',''],
+        ['3','Leg Press 45','Volume de segurança. Controla amplitude na retomada.','',''],
+        ['4','Mesa Flexora','Isquiotibiais. Cadência lenta — protege tendão da jarrete.','',''],
+        ['5','Panturrilha Sentada','4 × 15–20. Sóleo e gastrocnêmio. Base para esportes de combate.','',''],
+        ['6','Cadeira Adutora','Estabilidade de quadril — essencial para guard no jiu-jitsu.','',''],
+      ]
+    },
+    ter: {
+      title: 'Terça — Peito + Ombro (Treino B do Roberto)',
+      subtitle: '4 × 12 · Bi-sets · Descanso 60s · Cadência 6.0.0.0',
+      items: [
+        ['1A','Supino Reto com Barra','Bi-set com Crucifixo c/ Halteres. 5/5 cadência lenta.','','Bi-set'],
+        ['1B','Crucifixo c/ Halteres','Em sequência ao supino. Sem pausa entre os dois.','',''],
+        ['2A','Desenvolvimento de Ombro c/ Halteres','Bi-set com Supino Inclinado c/ Halteres.','','Bi-set'],
+        ['2B','Supino Inclinado c/ Halteres','Em sequência. Ombro + peitoral superior integrados.','',''],
+        ['3A','Voador Peito','Bi-set com Elevação de Ombro Combinada.','','Bi-set'],
+        ['3B','Elevação de Ombro Combinada','Frontal + lateral. Volume deltoides.','',''],
+        ['4','Tríceps na Polia (Barra)','Isola a cabeça lateral.','',''],
+        ['5','Tríceps Corda','Finaliza com separação das cabeças. 3 × 10–12.','',''],
+        ['6','Abs Reto + Oblíquo','3 × 15. Leve. Core de base.','','Core'],
+      ]
+    },
+    qua: {
+      title: 'Quarta — Pernas Posterior (Treino C do Roberto)',
+      subtitle: '4 × 12 · Bi-sets · Descanso 60s · Cadência 6.0.0.0',
+      items: [
+        ['1','Agachamento Sumô','Base de força do posterior. Ativa glúteo e adutores — fundamental no jiu-jitsu.','','Força base'],
+        ['2A','Leg Press 180 (Bi-set)','Alta carga. Em sequência com agachamento livre.','','Bi-set'],
+        ['2B','Agachamento c/ Peso Corporal','Ativo. Finalizador de sangramento muscular sem carga adicional.','',''],
+        ['3','Cadeira Flexora','Isoquiotibiais. Peso controlado, fase excêntrica lenta.','',''],
+        ['4','Mesa Flexora','Segunda passagem. Volume posterior completo.','',''],
+        ['5','Cadeira Abdutora','Glúteo médio — equilíbrio com a adutora de segunda.','',''],
+        ['6','Afundo no Smith','Unilateral. 3 × 10–12 por perna. Corrigi assimetrias.','',''],
+        ['7','Cadeira Extensora','Finaliza o quadríceps. Drop-set opcional no último set.','',''],
+      ]
+    },
+    qui: {
+      title: 'Quinta — Costas + Bíceps (Treino D do Roberto)',
+      subtitle: '4 × 12 · Descanso 60s · Cadência 6.0.0.0',
+      items: [
+        ['1','Rosca 21 (7+7+7)','Bíceps com amplitude parcial inferior + superior + completa. Intensidade sem carga máxima.','',''],
+        ['2','Rosca Concentrada c/ Halteres','Isolamento. Pico de contração do bíceps.','',''],
+        ['3','Remada Baixa c/ Triângulo','Costas médias. Postura e largura.','',''],
+        ['4','Tração Frontal (Puxador)','Volume de puxada. Complementa a barra fixa quando não está disponível.','',''],
+        ['5','Rosca Martelo Alternada','Braquial + bíceps. Espessura do braço.','',''],
+        ['6','Remada Cavalo (Remada Curvada)','Costas espessas. Padrão horizontal de tração.','',''],
+        ['7','Pull Down','Costas largas. Latíssimo do dorso.','',''],
+        ['8','Abs Livre + Prancha','3 × 15 + 4 séries até a falha. Core de fechamento.','','Core'],
+      ]
+    },
+    sex: {
+      title: 'Sexta — Mobilidade Ativa + Core',
+      subtitle: '45–60 min · Sem carga pesada · Recuperação ativa',
+      items: [
+        ['1','Esteira ou Bicicleta','20 min leve. FC máx 65%. Fluxo sanguíneo para recuperação.','success','Ativo'],
+        ['2','Mobilidade de Quadril','Pigeon, 90/90, rotações internas. Base para guard e jiu-jitsu.','',''],
+        ['3','Mobilidade de Ombros','Círculos, cross-body, face pulls leve. Prepara para semana seguinte.','',''],
+        ['4','Prancha Lateral','3 × 30–45s por lado. Estabilizador do core lateral.','','Core'],
+        ['5','Prancha Cruzando Joelho','3 × 10. Anti-rotação. Padrão específico do protocolo JJ.','','Core'],
+        ['6','Respiração Diafragmática','5 min. Ativa parassimpático — reduz cortisol pós-semana.','',''],
+      ]
+    }
+  },
+  1: {
+    seg: {
+      title: 'Segunda — Força máxima (JJ Semana 1, Treino 1)',
+      subtitle: 'Cadência 6.0.0.0 · 90s descanso · PSE 8 · Carga 85%',
+      items: [
+        ['A','Agachamento Livre','5 × 5. Ativação máxima. Suba o peso até o limite para 5 reps técnicas.','accent','Força max'],
+        ['B','Supino Ponte com Barra','4 × 6. Glúteo + peitoral simultâneos — padrão de bridging do jiu-jitsu.','',''],
+        ['C','Barra Fixa (ou Graviton)','5 × 5. Adicione carga se necessário. Puxada vertical essencial para guardas.','',''],
+        ['D','Prancha','3 × 45s. Descanso 30s. PSE 6. Core estabilizador.','success','Core'],
+      ]
+    },
+    ter: {
+      title: 'Terça — Volume (JJ Semana 1, Treino 2)',
+      subtitle: 'Cadência 2.0.0.0 · 60s descanso · PSE 6–7 · Carga 75%',
+      items: [
+        ['A','Levantamento Terra','4 × 8. Volume — não é intensidade máxima. Cadência rápida.','','Volume'],
+        ['B','Military Press','4 × 10. Desenvolvimento ombro completo. PSE 6.','',''],
+        ['C','Remada Curvada com Barra','4 × 10. Costas + bíceps integrados. Padrão horizontal.','',''],
+        ['D','Prancha Cruzando Joelho','3 × 10. Anti-rotação. PSE 6.','success','Core'],
+      ]
+    },
+    qua: {
+      title: 'Quarta — Força máxima (JJ Semana 1, Treino 3)',
+      subtitle: 'Idêntico ao Treino 1 · Progressão de carga permitida',
+      items: [
+        ['A','Agachamento Livre','5 × 5. Se a segunda foi tranquila, suba 2,5kg.','accent','Força max'],
+        ['B','Supino Ponte com Barra','4 × 6. Mesma carga ou ligeiro aumento.','',''],
+        ['C','Barra Fixa','5 × 5. Referência de progressão semanal.','',''],
+        ['D','Prancha','3 × 45s. Consistência de core.','success','Core'],
+      ]
+    },
+    qui: {
+      title: 'Quinta — Volume (JJ Semana 1, Treino 4)',
+      subtitle: 'Idêntico ao Treino 2 · Foco em técnica perfeita',
+      items: [
+        ['A','Levantamento Terra','4 × 8. Volume de consolidação.','','Volume'],
+        ['B','Military Press','4 × 10. Ombros frescos depois do descanso de qua.','',''],
+        ['C','Remada Curvada com Barra','4 × 10. Finalize com contração máxima.','',''],
+        ['D','Prancha Cruzando Joelho','3 × 10. Fecha a semana de core.','success','Core'],
+      ]
+    },
+    sex: {
+      title: 'Sexta — Full Body Compostos (Plano dezembro)',
+      subtitle: '4 × 6–8 · Descanso 90s · Os melhores compostos da semana',
+      items: [
+        ['1','Levantamento Terra','4 × 6–8. Principal movimento da semana. PSE 8.','accent','Força max'],
+        ['2','Supino Inclinado com Barra','3 × 8–10. Peito superior — continuidade do treino B.','',''],
+        ['3','Remada Baixa com Polia','3 × 10–12. Costas médias. Complementa a remada curvada.','',''],
+        ['4','Agachamento Búlgaro','3 × 10–12 por perna. Unilateral — elimina assimetrias.','',''],
+        ['5','Rosca Concentrada','3 × 10–12. Bíceps de qualidade — não de volume.','',''],
+        ['6','Tríceps Francês c/ Halteres','3 × 10–12. Cabeça longa. Fecha membros superiores.','',''],
+      ]
+    }
+  },
+  2: {
+    seg: {
+      title: 'Segunda — Peitoral + Tríceps (Plano dezembro)',
+      subtitle: '4 × 6–8 compostos · 3 × 10–12 isolamento · Descanso 90s',
+      items: [
+        ['1','Supino Reto com Barra','4 × 6–8. Composto principal. Máximo recrutamento de fibras.','warning','Composto'],
+        ['2','Supino Inclinado c/ Halteres','4 × 8–10. Peitoral superior — espessura clavicular.','',''],
+        ['3','Crucifixo Unilateral no Cabo','3 × 10–12 + Voador Peito (Bi-set). Alterna lados.','','Bi-set'],
+        ['4','Tríceps Testa','4 × 10–12. Cabeça longa — massa posterior do braço.','',''],
+        ['5','Tríceps Pulley com Corda','3 × 10–12 + Tríceps Corda (Bi-set). Finalização.','','Bi-set'],
+        ['6','Flexões Drop-set','3 × falha. Finalizador total de fibras residuais.','danger','Falha'],
+      ]
+    },
+    ter: {
+      title: 'Terça — Pernas + Panturrilhas (Plano dezembro)',
+      subtitle: '4 × 6–8 compostos · 3 × 10–12 isolamento',
+      items: [
+        ['1','Agachamento Livre','4 × 6–8. Rainha dos exercícios. PSE 8.','warning','Composto'],
+        ['2','Passada c/ Halteres (unilateral)','3 × 10–12 por perna. Equilíbrio funcional — padrão de tatame.','',''],
+        ['3','RDL — Levantamento Terra Romeno','3 × 6–8. Posterior de coxa e lombar. Cadência excêntrica longa.','',''],
+        ['4','Cadeira Extensora','3 × 10–12. Isolamento de quadríceps. Finalização.','',''],
+        ['5','Cadeira Flexora','3 × 10–12. Isquiotibiais. Equilíbrio agonista/antagonista.','',''],
+        ['6','Panturrilhas em Pé','4 × 15–20. Gastrocnêmio. Base de saltabilidade para muay thai.','',''],
+      ]
+    },
+    qua: {
+      title: 'Quarta — Costas + Bíceps (Plano dezembro)',
+      subtitle: '4 × 6–8 compostos · 3 × 10–12 isolamento',
+      items: [
+        ['1','Remada Curvada com Barra','4 × 6–8. Costas espessas. Padrão de puxada horizontal máxima.','warning','Composto'],
+        ['2','Puxador Frente','4 × 8–10. Largura do dorsal. V-shape começa aqui.','',''],
+        ['3','Remada Unilateral c/ Halteres','3 × 10–12. Corrige desequilíbrios lado a lado.','',''],
+        ['4','Barra Fixa (ou Graviton)','3 × falha. Teste de progressão semanal.','danger','Falha'],
+        ['5','Rosca Direta com Barra','4 × 10–12. Volume de bíceps. Pico de contração.','',''],
+        ['6','Rosca Martelo c/ Halteres','3 × 10–12. Braquial + espessura do braço.','',''],
+      ]
+    },
+    qui: {
+      title: 'Quinta — Ombros + Abdômen (Plano dezembro)',
+      subtitle: '4 × 6–8 compostos · 3 × 10–12 isolamento + Core',
+      items: [
+        ['1','Desenvolvimento Militar','4 × 6–8. Ombro completo. Postura de homem com presença.','warning','Composto'],
+        ['2','Elevação Lateral Unilateral','3 × 10–12. Deltoides lateral — dá a largura de ombros.','',''],
+        ['3','Crucifixo Invertido','3 × 10–12. Deltoides posterior — postura e equilíbrio.','',''],
+        ['4','Encolhimento c/ Halteres','3 × 12–15. Trapézio — completa a silhueta do pescoço/ombro.','',''],
+        ['5','Face Pulls (Cabo)','3 × 12–15. Estabilizadores de ombro — previne lesões.','',''],
+        ['6','Abdominal na Cadeira c/ Peso','3 × 15–20. Core com carga. Resultado visível.','success','Core'],
+        ['7','Prancha Lateral','3 × 30–45s por lado. Oblíquo + quadrado lombar.','success','Core'],
+      ]
+    },
+    sex: {
+      title: 'Sexta — Full Body Potência (integração)',
+      subtitle: 'Compostos máximos + 1 exercício de potência · PSE 8',
+      items: [
+        ['1','Levantamento Terra','4 × 6–8. O mais pesado da semana.','warning','Composto'],
+        ['2','Supino Inclinado com Barra','3 × 8–10. Peito superior — segunda passagem.','',''],
+        ['3','Remada Baixa com Polia','3 × 10–12. Costas médias — complementa a semana.','',''],
+        ['4','Agachamento Búlgaro','3 × 10–12 por perna. Unilateral de fechamento.','',''],
+        ['5','Rosca Concentrada','3 × 10–12. Bíceps de qualidade.','',''],
+        ['6','Tríceps Francês c/ Halteres','3 × 10–12. Fecha membros superiores.','',''],
+      ]
+    }
+  },
+  3: {
+    seg: {
+      title: 'Segunda — Potência + Força (JJ Treino 1 avançado)',
+      subtitle: 'A→B em sequência · 90s após par · 180s após força · PSE 9',
+      items: [
+        ['1A','Medball Chest Pass','5 reps · 0.0.X.0. Ativa sistema nervoso central antes da força.','pro','Potência'],
+        ['1B','Landmine Jerk','5 reps cada lado · Sem pausa após 1A. Transferência de potência.','pro',''],
+        ['2','Levantamento Zercher Unilateral','5 reps cada lado · 2.0.1.0 · 180s. Força funcional de luta — imita pegada.','accent','Força'],
+        ['3','Remada c/ Peito Apoiado','3 × 8–10 · 180s · 3.0.1.0. Costas espessas sem compensação lombar.','warning','Hipertrofia'],
+        ['4','Cadeira Extensora Cluster','Cluster 3.3.3.3 (15s intervalos) · 120s descanso. Volume intenso de quadríceps.','warning','Cluster'],
+      ]
+    },
+    ter: {
+      title: 'Terça — Explosão + Glúteo (JJ Treino 2)',
+      subtitle: 'Potência → Força → Hipertrofia',
+      items: [
+        ['1A','Salto na Caixa Sentado','5 reps · 0.0.X.0. Recrutamento rápido de fibras tipo 2.','pro','Potência'],
+        ['1B','Terra Unilateral com Salto','4+1 reps cada lado. Na 5ª rep: larga o peso e salta. Pico explosivo.','pro',''],
+        ['2','Desenvolvimento Ajoelhado na Landmine','5 reps cada lado · 2.0.1.0 · 180s. Ombro unilateral — elimina dominância.','accent','Força'],
+        ['3','Elevação Pélvica na Máquina','3 × 8–10 · 180s · 3.0.1.0. Glúteo máximo com carga. Base de quadril.','warning','Hipertrofia'],
+        ['4','Tríceps Francês na Polia','3 × 12 · 120s · 3.0.1.0. Cabeça longa — massa posterior do braço.','warning',''],
+      ]
+    },
+    qua: {
+      title: 'Quarta — Barra + Suplex (JJ Treino 3)',
+      subtitle: 'Potência → Força → Pegada',
+      items: [
+        ['1A','Drill Unilateral de Salto','5 reps · 0.0.X.0. Reatividade de um pé — base de muay thai.','pro','Potência'],
+        ['1B','Landmine Clean','5 reps cada lado · Explosão. Padrão de levantamento funcional.','pro',''],
+        ['2','Barra Fixa (com carga se necessário)','5 reps cada lado · 2.0.1.0 · 180s. Força de puxada vertical máxima.','accent','Força'],
+        ['3','Suplex com MedBall','3 × 8–10 · 180s · 1.0.1.0. Padrão de projeção — jiu-jitsu direto.','warning','Funcional'],
+        ['4','Exercício de Pegada Enrolando','Pronado + Supinado · 120s. Grip de combate — diferencia a fase.','warning','Pegada'],
+        ['5','Bíceps Pronado + High Pull','10+10 reps · 120s · 2.0.1.0. Falha técnica → continua roubando.','warning',''],
+      ]
+    },
+    qui: {
+      title: 'Quinta — Terra + Core Combinado (JJ Treino 4)',
+      subtitle: 'Bloco combinado final · Potência → Força → Core complexo',
+      items: [
+        ['1A','Windmill Slam','5 reps cada lado · 0.0.X.0. Rotação de tronco explosiva.','pro','Potência'],
+        ['1B','Landmine High Pull Unilateral','5 reps cada lado · Sem pausa. Potência de tração vertical.','pro',''],
+        ['2','Levantamento Terra','5 reps · 3.0.1.0 · 180s. Carga máxima para 5 reps. PSE 9.','accent','Força max'],
+        ['3A','V-Up Sit Up','4 reps · 2.0.1.0. Core total.','success','Bloco'],
+        ['3B','V Fly','4 reps · 2.0.1.0. Ombro + core integrados.','success',''],
+        ['3C','Svend Press','8 reps · 2.0.1.0. Peitoral + core anti-rotação.','success',''],
+        ['3D','High Pull Lateral c/ Balanço','8 reps · 2.0.1.0. Fecha o bloco. 180s após a rodada.','success',''],
+        ['4','Glúteo Ham Raise','3 × 12 · 120s · 2.0.1.0. Posterior completo. Lombar e glúteo.','warning',''],
+      ]
+    },
+    sex: {
+      title: 'Sexta — Avaliação real: Jiu-Jitsu ou Muay Thai',
+      subtitle: 'Teste de serviço ITIL: "Chegamos lá?" · PSE não controlado — é real',
+      items: [
+        ['—','Jiu-Jitsu ou Muay Thai','1–2 horas de prática real. O esporte É a avaliação do sistema. Se o corpo aguenta, o treino funcionou.','pro','Avaliação'],
+        ['—','Geocarb 2 unidades + Gatorade','Protocolo de eletrólitos para sessão dupla. Obrigatório.','',''],
+        ['—','Observações pós-treino','Registrar: condicionamento, força no sparring, postura, equilíbrio. Isso alimenta a revisão domenical.','','Registro'],
+      ]
+    }
+  }
+};
+
+function setPhase(idx) {
+  document.querySelectorAll('.phase-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.phase-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+function showDay(phase, day) {
+  if (!phaseData[phase] || !phaseData[phase][day]) return;
+  const d = phaseData[phase][day];
+  const detailId = `day-detail-${phase}`;
+  const el = document.getElementById(detailId);
+  if (!el) return;
+
+  const badgeColors = {
+    success: 'background:var(--bg-success);color:var(--text-success)',
+    accent: 'background:var(--bg-accent);color:var(--text-accent)',
+    warning: 'background:var(--bg-warning);color:var(--text-warning)',
+    danger: 'background:var(--bg-danger);color:var(--text-danger)',
+    pro: 'background:var(--bg-pro);color:var(--text-pro)',
+  };
+
+  const items = d.items.map(([num, name, detail, badgeType, badgeText]) => {
+    const badge = badgeText ? `<span class="ex-badge" style="${badgeColors[badgeType] || 'background:var(--surface-0);color:var(--text-muted);border:0.5px solid var(--border)'}">${badgeText}</span>` : '';
+    return `<li><span class="ex-num">${num}</span><div class="ex-body"><div class="ex-name">${name}</div><div class="ex-detail">${detail}</div></div>${badge}</li>`;
+  }).join('');
+
+  el.innerHTML = `<h3>${d.title}</h3><div class="subtitle">${d.subtitle}</div><ul class="exercise-list">${items}</ul>`;
+
+  document.querySelectorAll(`#panel-${phase} .day-card`).forEach(c => c.classList.remove('selected'));
+  const days = ['seg','ter','qua','qui','sex'];
+  const idx = days.indexOf(day);
+  const cards = document.querySelectorAll(`#panel-${phase} .day-card`);
+  if (cards[idx]) cards[idx].classList.add('selected');
+}
+</script>
